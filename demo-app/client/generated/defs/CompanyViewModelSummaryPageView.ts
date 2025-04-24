@@ -1,0 +1,18 @@
+/* tslint:disable:max-line-length */
+/**
+ * Solidex.Order
+ * 1.0
+ * undefined
+ */
+
+import * as __model from '../model';
+
+export interface CompanyViewModelSummaryPageView {
+  /** format: int32 */
+  page?: number;
+  /** format: int32 */
+  count?: number;
+  /** format: int32 */
+  total?: number;
+  elements?: __model.CompanyViewModelSummary[];
+}

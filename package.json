@@ -1,0 +1,80 @@
+{
+  "name": "@solidexpert/swagger-angular-generator",
+  "version": "18.2.0",
+  "description": "Generator of API layer in TypeScript for Angular 15 apps && swagger 3.0",
+  "main": "dist/generate.js",
+  "types": "dist/generate.d.ts",
+  "bin": "dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "install:demo": "cd demo-app/client && npm i",
+    "start": "ts-node src/index.ts",
+    "start:debug": "node -r ts-node/register --inspect-brk src/index.ts",
+    "prebuild": "rm -rf dist",
+    "build": "tsc --outDir dist && cp -r src/common/templates dist/common/",
+    "postbuild": "npm run generate",
+    "preversion": "npm run build",
+    "postversion": "git status",
+    "generate": "cd demo-app/client && npm run generate",
+    "lint": "tslint -p tsconfig.json",
+    "postlint": "cd demo-app/client; npm run lint",
+    "test": "npm run test:src && npm run test:demo",
+    "test:demo": "cd demo-app/client && npm run test:ci",
+    "test:src": "ts-node node_modules/tape/bin/tape src/**/*.spec.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/solidexpert-ltd/ngx-swagger-generator.git"
+  },
+  "keywords": [
+    "swagger",
+    "api",
+    "client",
+    "typescript",
+    "generate",
+    "generator",
+    "angular"
+  ],
+  "author": "Siarhei Shchypanau",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/solidexpert-ltd/ngx-swagger-generator.git/issues"
+  },
+  "homepage": "https://github.com/solidexpert-ltd/ngx-swagger-generator.git#readme",
+  "dependencies": {
+    "commander": "^2.18.0",
+    "lodash": "^4.17.11",
+    "tsutils": "^3.8.0"
+  },
+  "devDependencies": {
+    "tslint": "^5.13.0",
+    "tslint-eslint-rules": "^5.4.0",
+    "@angular/cli": "18.2.0",
+    "@angular/common": "^18.0.0",
+    "@angular/core": "^18.0.0",
+    "@angular/forms": "^18.0.0",
+    "@angular/platform-browser": "^18.0.0",
+    "@ngrx/effects": "^18.0.0",
+    "@ngrx/store": "^18.0.0",
+    "@types/commander": "^2.12.2",
+    "@types/lodash": "^4.14.121",
+    "@types/node": "^20.0.0",
+    "@types/tape": "^4.2.33",
+    "rxjs": "^7.8.0",
+    "tape": "^4.10.1",
+    "ts-node": "^10.0.0",
+    "typescript": "^5.0.0",
+    "zone.js": "^0.14.0"
+  },
+  "peerDependencies": {
+    "@angular/common": "^18.0.0",
+    "@angular/core": "^18.0.0",
+    "@angular/platform-browser": "^18.0.0",
+    "@ngrx/effects": "^18.0.0",
+    "@ngrx/store": "^18.0.0",
+    "rxjs": "^7.8.0",
+    "zone.js": "^0.14.0"
+  }
+}
