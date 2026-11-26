@@ -107,21 +107,19 @@ function makeField(param: Schema, name: string, required: boolean,
                    definitions: _.Dictionary<ProcessedDefinition[]>, parentTypes: string[]): string {
   let newParentTypes: string[] = [...parentTypes];
 
-  if (!param.type && param.$ref ) {
+  if (!param.type && param.$ref) {
     const ref = param.$ref;
     var refType = ref.replace(/^#\/definitions\//, '');
     refType = refType.replace(/^#\/components\/schemas\//, '');
 
     const defType = normalizeDef(refType);
-    console.log("deftype",defType);
-    console.log(definitions);
     param = definitions[defType][0].def;
 
     // break type definition chain with cycle
     if (parentTypes.indexOf(ref) >= 0) return;
     if (ref) newParentTypes = [...newParentTypes, ref];
-  }else{
-    param.type = 'object'
+  } else if (!param.type) {
+    param.type = 'object';
   }
 
   let type = param.type;

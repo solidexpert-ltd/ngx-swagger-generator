@@ -50,31 +50,30 @@
   },
   "devDependencies": {
     "tslint": "^5.13.0",
-    "tslint-eslint-rules": "^5.4.0",
-    "@angular/cli": "18.2.0",
-    "@angular/common": "^18.0.0",
-    "@angular/core": "^18.0.0",
-    "@angular/forms": "^18.0.0",
-    "@angular/platform-browser": "^18.0.0",
-    "@ngrx/effects": "^18.0.0",
-    "@ngrx/store": "^18.0.0",
+    "@angular/cli": "22.3.0",
+    "@angular/common": "22.3.0",
+    "@angular/core": "22.3.0",
+    "@angular/forms": "22.3.0",
+    "@angular/platform-browser": "22.3.0",
+    "@ngrx/effects": "22.0.1",
+    "@ngrx/store": "22.0.1",
     "@types/commander": "^2.12.2",
     "@types/lodash": "^4.14.121",
     "@types/node": "^20.0.0",
     "@types/tape": "^4.2.33",
-    "rxjs": "^7.8.0",
+    "rxjs": "^7.8.2",
     "tape": "^4.10.1",
     "ts-node": "^10.0.0",
-    "typescript": "^5.0.0",
-    "zone.js": "^0.14.0"
+    "typescript": "~6.0.3",
+    "zone.js": "~0.16.3"
   },
   "peerDependencies": {
-    "@angular/common": "^18.0.0",
-    "@angular/core": "^18.0.0",
-    "@angular/platform-browser": "^18.0.0",
-    "@ngrx/effects": "^18.0.0",
-    "@ngrx/store": "^18.0.0",
-    "rxjs": "^7.8.0",
-    "zone.js": "^0.14.0"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/platform-browser": "^22.0.0",
+    "@ngrx/effects": "22.0.1",
+    "@ngrx/store": "22.0.1",
+    "rxjs": "^7.8.2",
+    "zone.js": "~0.16.3"
   }
 }

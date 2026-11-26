@@ -1,30 +1,22 @@
 /* tslint:disable:max-line-length */
 /**
- * Solidex.Order
- * 1.0
- * undefined
+ * ngx-swagger-generator demo
+ * 1.0.0
+ * localhost/api-base-path
  */
 
 import {Injectable} from '@angular/core';
-import {FormGroup, Validators} from '@angular/forms';
+import {FormControl, FormGroup} from '@angular/forms';
 import {OrderService} from '../../../controllers/Order';
 
 @Injectable()
-export class DeleteOrderFormService {
+export class DeleteORDERFormService {
   form: FormGroup;
   constructor(
     private orderService: OrderService,
   ) {
     this.form = new FormGroup({
-      id: new FormGroup({
-
-      }, [Validators.required]),
-      appId: new FormGroup({
-
-      }, [Validators.required]),
-      apiVersion: new FormGroup({
-
-      }, []),
+      orderId: new FormControl(undefined, []),
     });
   }
 
@@ -32,6 +24,6 @@ export class DeleteOrderFormService {
     const data = raw ?
       this.form.getRawValue() :
       this.form.value;
-    return this.orderService.DeleteOrder(data);
+    return this.orderService.deleteORDER(data);
   }
 }

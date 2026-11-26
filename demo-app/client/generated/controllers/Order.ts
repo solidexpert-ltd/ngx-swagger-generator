@@ -1,132 +1,49 @@
 /* tslint:disable:max-line-length */
 /**
- * Solidex.Order
- * 1.0
- * undefined
+ * ngx-swagger-generator demo
+ * 1.0.0
+ * localhost/api-base-path
  */
 
-import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {Injectable} from '@angular/core';
 import {Observable} from 'rxjs';
 
-import * as __model from '../model';
-
-export interface CreateOrderParams {
-  /** format: uuid */
-  appId: string;
-  /**
-   * The requested API version
-   * default: 1.0
-   */
-  apiVersion?: string;
-  model: __model.PostOrderRequest;
+export interface OrderParams {
+  orderDto?: {
+    id?: number;
+    name?: string;
+  }
+  ;
+  producer?: string;
 }
 
-export interface FindOrdersParams {
-  /** format: uuid */
-  appId: string;
-  /**
-   * The requested API version
-   * default: 1.0
-   */
-  apiVersion?: string;
-  model: __model.OrderQueryRequestFilterRequest;
+export interface PutOrderParams {
+  orderId?: string;
+  producer?: string;
+  model?: string;
+  customerName?: string;
 }
 
-export interface SearchOrderLinesParams {
-  /** format: uuid */
-  orderId: string;
-  searchTerm?: string;
-  appId: string;
-  /**
-   * The requested API version
-   * default: 1.0
-   */
-  apiVersion?: string;
+export interface PatchOrderParams {
+  orderId?: string;
+  model?: string;
 }
 
-export interface GetOrderByIdParams {
-  /** format: uuid */
-  id: string;
-  appId: string;
-  /**
-   * The requested API version
-   * default: 1.0
-   */
-  apiVersion?: string;
-}
-
-export interface UpdateOrderParams {
-  /** format: uuid */
-  id: string;
-  appId: string;
-  /**
-   * The requested API version
-   * default: 1.0
-   */
-  apiVersion?: string;
-  model: __model.PutOrderRequest;
-}
-
-export interface DeleteOrderParams {
-  /** format: uuid */
-  id: string;
-  /** format: uuid */
-  appId: string;
-  /**
-   * The requested API version
-   * default: 1.0
-   */
-  apiVersion?: string;
+export interface DeleteORDERParams {
+  orderId?: string;
 }
 
 @Injectable()
 export class OrderService {
   constructor(private http: HttpClient) {}
 
-  /**
-   * The method provider possibility to create a order
-   * http://undefined/swagger/swagger-ui.html#!/Order/CreateOrder
-   */
-  CreateOrder(params: CreateOrderParams): Observable<__model.OrderViewModelSummaryItemResponse> {
-    const pathParams = {
-      appId: params.appId,
-    };
-    const headerParams = new HttpHeaders({
-      apiVersion: params.apiVersion.toString(),
-    });
-    const bodyParams = params.model;
+  /** http://localhost/swagger/swagger-ui.html#!/Order/order */
+  order(params: OrderParams): Observable<void> {
+    const bodyParams = params.orderDto;
 
-    return this.http.post<__model.OrderViewModelSummaryItemResponse>(`/${pathParams.appId}/Order`, bodyParams || {}, {headers: headerParams});
-  }
-
-  /**
-   * The method provider possibility to receive a search order
-   * http://undefined/swagger/swagger-ui.html#!/Order/FindOrders
-   */
-  FindOrders(params: FindOrdersParams): Observable<__model.OrderViewModelSummary[]> {
-    const pathParams = {
-      appId: params.appId,
-    };
-    const headerParams = new HttpHeaders({
-      apiVersion: params.apiVersion.toString(),
-    });
-    const bodyParams = params.model;
-
-    return this.http.post<__model.OrderViewModelSummary[]>(`/${pathParams.appId}/Order/_find`, bodyParams || {}, {headers: headerParams});
-  }
-
-  /**
-   * The method provider possibility to receive a order by ID
-   * http://undefined/swagger/swagger-ui.html#!/Order/SearchOrderLines
-   */
-  SearchOrderLines(params: SearchOrderLinesParams): Observable<void> {
-    const pathParams = {
-      orderId: params.orderId,
-      appId: params.appId,
-    };
     const queryParamBase = {
-      searchTerm: params.searchTerm,
+      producer: params.producer,
     };
 
     let queryParams = new HttpParams();
@@ -138,56 +55,44 @@ export class OrderService {
       }
     });
 
-    const headerParams = new HttpHeaders({
-      apiVersion: params.apiVersion.toString(),
-    });
-    return this.http.get<void>(`/${pathParams.appId}/Order/${pathParams.orderId}/orderlines/search`, {params: queryParams, headers: headerParams});
+    return this.http.post<void>(`/api-base-path/order`, bodyParams || {}, {params: queryParams});
   }
 
-  /**
-   * The method provider possibility to receive a order by ID
-   * http://undefined/swagger/swagger-ui.html#!/Order/GetOrderById
-   */
-  GetOrderById(params: GetOrderByIdParams): Observable<__model.OrderViewModelDetails[]> {
+  /** http://localhost/swagger/swagger-ui.html#!/Order/putOrder */
+  putOrder(params: PutOrderParams): Observable<void> {
     const pathParams = {
-      id: params.id,
-      appId: params.appId,
+      orderId: params.orderId,
     };
-    const headerParams = new HttpHeaders({
-      apiVersion: params.apiVersion.toString(),
-    });
-    return this.http.get<__model.OrderViewModelDetails[]>(`/${pathParams.appId}/Order/${pathParams.id}`, {headers: headerParams});
+    const bodyParams = {
+      producer: params.producer,
+      model: params.model,
+      customerName: params.customerName,
+    };
+
+    return this.http.put<void>(`/api-base-path/order/${pathParams.orderId}`, bodyParams || {});
   }
 
-  /**
-   * The method provider possibility to update a order
-   * http://undefined/swagger/swagger-ui.html#!/Order/UpdateOrder
-   */
-  UpdateOrder(params: UpdateOrderParams): Observable<__model.OrderViewModelSummaryItemResponse> {
+  /** http://localhost/swagger/swagger-ui.html#!/Order/patchOrder */
+  patchOrder(params: PatchOrderParams): Observable<void> {
     const pathParams = {
-      id: params.id,
-      appId: params.appId,
+      orderId: params.orderId,
     };
-    const headerParams = new HttpHeaders({
-      apiVersion: params.apiVersion.toString(),
-    });
-    const bodyParams = params.model;
+    const bodyParams = {
+      model: params.model,
+    };
 
-    return this.http.put<__model.OrderViewModelSummaryItemResponse>(`/${pathParams.appId}/Order/${pathParams.id}`, bodyParams || {}, {headers: headerParams});
+    return this.http.patch<void>(`/api-base-path/order/${pathParams.orderId}`, bodyParams || {});
   }
 
-  /**
-   * The method provider possibility to delete a order
-   * http://undefined/swagger/swagger-ui.html#!/Order/DeleteOrder
-   */
-  DeleteOrder(params: DeleteOrderParams): Observable<__model.DeleteOrderResponseItemResponse> {
+  /** http://localhost/swagger/swagger-ui.html#!/Order/deleteORDER */
+  deleteORDER(params: DeleteORDERParams): Observable<void> {
     const pathParams = {
-      id: params.id,
-      appId: params.appId,
+      orderId: params.orderId,
     };
-    const headerParams = new HttpHeaders({
-      apiVersion: params.apiVersion.toString(),
-    });
-    return this.http.delete<__model.DeleteOrderResponseItemResponse>(`/${pathParams.appId}/Order/${pathParams.id}`, {headers: headerParams});
+    return this.http.delete<void>(`/api-base-path/order/${pathParams.orderId}`);
   }
+  deleteORDER_(orderId?: string): Observable<void> {
+    return this.deleteORDER({orderId});
+  }
+
 }

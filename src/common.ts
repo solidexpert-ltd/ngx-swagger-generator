@@ -52,8 +52,8 @@ export function processProperty(prop: Schema, name = '', namespace = '',
       output1 += indent(_.map(_.flatMap(prop.properties, (v, k) => processProperty(v, k, namespace, prop.required)), 'property').join('\n'));
       output1 += `\n}\n`;
 
-      let property1 = `${comment}${readOnly}${name}: ${output1};`;
-      let propertyAsMethodParameter1 = `${name}: ${output1}`;
+      let property1 = `${comment}${readOnly}${name}${optional}: ${output1};`;
+      let propertyAsMethodParameter1 = `${name}${optional}: ${output1}`;
 
       return [{ property: property1, propertyAsMethodParameter: propertyAsMethodParameter1, enumDeclaration, native, isRequired: optional !== '?' }];
     } else {
