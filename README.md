@@ -1,3 +1,9 @@
+<!-- solidexpert-ecosystem-start -->
+[![npm version](https://img.shields.io/npm/v/%40solidexpert%2Fswagger-angular-generator?color=cb3837&label=npm)](https://www.npmjs.com/package/@solidexpert/swagger-angular-generator) [![Docs](https://img.shields.io/badge/docs-docs.solid.expert-3f78e0)](https://docs.solid.expert/library/swagger-angular-generator) [![Maintained by Solidexpert](https://img.shields.io/badge/maintained%20by-solid.expert-1f2937)](https://solid.expert)
+
+> **Documentation:** [https://docs.solid.expert/library/swagger-angular-generator](https://docs.solid.expert/library/swagger-angular-generator) · **npm:** [`@solidexpert/swagger-angular-generator`](https://www.npmjs.com/package/@solidexpert/swagger-angular-generator) · **GitHub:** [solidexpert-ltd/ngx-swagger-generator](https://github.com/solidexpert-ltd/ngx-swagger-generator) · **Website:** [solid.expert](https://solid.expert)
+<!-- solidexpert-ecosystem-end -->
+
 ## Purpose
 
 Generate minimalistic TypeScript API layer for Angular with full type reflection of backend model.

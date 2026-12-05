@@ -1,7 +1,7 @@
 {
   "name": "@solidexpert/swagger-angular-generator",
   "version": "18.2.0",
-  "description": "Generator of API layer in TypeScript for Angular 15 apps && swagger 3.0",
+  "description": "TypeScript API client and model generator for Angular and Swagger / OpenAPI 3.0 specifications.",
   "main": "dist/generate.js",
   "types": "dist/generate.d.ts",
   "bin": "dist/index.js",
@@ -26,7 +26,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/solidexpert-ltd/ngx-swagger-generator.git"
+    "url": "git+https://github.com/solidexpert-ltd/ngx-swagger-generator.git"
   },
   "keywords": [
     "swagger",
@@ -40,9 +40,9 @@
   "author": "Siarhei Shchypanau",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/solidexpert-ltd/ngx-swagger-generator.git/issues"
+    "url": "https://github.com/solidexpert-ltd/ngx-swagger-generator/issues"
   },
-  "homepage": "https://github.com/solidexpert-ltd/ngx-swagger-generator.git#readme",
+  "homepage": "https://docs.solid.expert/library/swagger-angular-generator",
   "dependencies": {
     "commander": "^2.18.0",
     "lodash": "^4.17.11",
